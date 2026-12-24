@@ -22,8 +22,8 @@ a:focus-visible { outline: 3px solid #5546b4; outline-offset: 5px; }
 .brand-mark span { display: inline; color: #d3ef73; }
 .brand-mark { display: block; text-align: center; line-height: 34px; }
 .navigation { display: flex; gap: clamp(1.3rem, 3.5vw, 3.4rem); font-size: .8rem; font-weight: 700; }
-.navigation a, .about-links a, .footer a { transition: opacity .2s ease; }
-.navigation a:hover, .about-links a:hover, .footer a:hover { opacity: .58; }
+.navigation a, .about-links a, .footer a { text-underline-offset: .2em; }
+.navigation a:hover, .about-links a:hover, .footer a:hover { text-decoration: underline; }
 .navigation a span { color: #897a52; }
 .hero { min-height: 590px; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 3rem; padding: 5rem 0 6rem; }
 .eyebrow { display: flex; gap: .6rem; align-items: center; margin: 0 0 1.5rem; font-size: .67rem; font-weight: 800; letter-spacing: .13em; }
@@ -94,7 +94,7 @@ h1 em, h2 em { color: #798b54; font-weight: 400; }
 .project-title-line h3 { margin: 0; font: 400 clamp(1.8rem, 3vw, 2.6rem) Georgia, serif; letter-spacing: -.05em; }
 .project-arrow { display: grid; place-items: center; width: 2.4rem; aspect-ratio: 1; border: 1px solid #c9cabe; border-radius: 50%; font-size: 1rem; }
 .project-arrow:hover { background: #252720; color: white; }
-.project-label { margin-bottom: .65rem; font-size: .7rem; font-weight: 700; color: #798b54; }
+.project-label { margin-bottom: .65rem; font-size: .7rem; font-weight: 700; color: #626f43; }
 .project-description { max-width: 425px; margin: 0; color: #6a6d61; font-size: .85rem; line-height: 1.75; }
 .about-section { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem; padding: 6rem 7%; background: #e6ead9; }
 .about-mark { align-self: center; justify-self: center; color: #879d6b; font-size: clamp(8rem, 21vw, 18rem); line-height: 1; }
