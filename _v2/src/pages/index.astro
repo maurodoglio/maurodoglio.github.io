@@ -1,10 +1,11 @@
 ---
+import HeroArt from '../components/HeroArt.astro';
+import Icon from '../components/Icon.astro';
+import ProjectArt from '../components/ProjectArt.astro';
 import '../styles/global.css';
 
 const projects = [
   {
-    number: '01',
-    category: 'MUSIC / TOOL',
     name: 'TottiTuner',
     description: 'A browser-based tuner for string instruments, with real-time pitch detection and alternate tunings.',
     href: 'https://github.com/maurodoglio/TottiTuner',
@@ -12,8 +13,6 @@ const projects = [
     label: 'The music tuner',
   },
   {
-    number: '02',
-    category: 'MUSIC / RHYTHM',
     name: 'TottiBeat',
     description: 'A browser-based metronome with visual beats, adjustable rhythms, and a choice of sounds.',
     href: 'https://github.com/maurodoglio/TottiBeat',
@@ -21,8 +20,6 @@ const projects = [
     label: 'The rhythm maker',
   },
   {
-    number: '03',
-    category: 'PLAY / GAME',
     name: 'Amadeus',
     description: 'A platform game following young Mozart on a musical quest, with instruments that unlock new abilities.',
     href: 'https://github.com/maurodoglio/amadeus',
@@ -30,15 +27,13 @@ const projects = [
     label: 'The platform game',
   },
   {
-    number: '04',
-    category: 'LEARN / GAME',
     name: 'Times Tables Ninja',
     description: 'A playful way to practice multiplication, progress through belts, and become a Ninja Master.',
     href: 'https://github.com/maurodoglio/timestables-ninja',
     artwork: 'ninja',
     label: 'The times tables app',
   },
-];
+] as const;
 ---
 
 <!doctype html>
@@ -48,7 +43,9 @@ const projects = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content="Mauro Doglio is a software engineer working on distributed systems and building projects inspired by music, games, and learning." />
-    <meta name="theme-color" content="#f6f5f0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1e19" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23252720'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='42' fill='%23f6f5f0'%3Em%3C/text%3E%3C/svg%3E" />
     <title>Mauro Doglio — Things made with curiosity</title>
   </head>
@@ -65,30 +62,22 @@ const projects = [
         <nav class="navigation" aria-label="Main navigation">
           <a href="#projects">Projects</a>
           <a href="#about">About</a>
-          <a href="https://maurodoglio.com/">Blog <span aria-hidden="true">↗</span></a>
+          <a href="https://maurodoglio.com/">Blog <Icon name="external" /></a>
         </nav>
       </header>
 
       <main id="main">
         <section class="hero" id="top" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-dot"></span> HELLO, I'M MAURO</p>
+            <p class="eyebrow">HELLO, I'M MAURO</p>
             <h1 id="hero-title">A little curiosity goes a <em>long way.</em></h1>
             <p class="hero-description">I’m a software engineer working with distributed systems, and making things inspired by music, play, and curiosity.</p>
-            <a class="primary-link" href="#projects">Explore my projects <span aria-hidden="true">↘</span></a>
+            <a class="primary-link" href="#projects">Explore my projects <Icon name="down" /></a>
           </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <div class="hero-sun"><span>✳</span></div>
-            <span class="art-spark spark-one">✳</span>
-            <span class="art-spark spark-two">✦</span>
-            <span class="art-note">A LITTLE BIT OF<br />EVERYTHING <span>↗</span></span>
-          </div>
+          <HeroArt />
         </section>
 
         <section class="projects-section" id="projects" aria-labelledby="projects-title">
-          <div class="section-topline"><span>SELECTED PERSONAL PROJECTS</span><span>01 — 04</span></div>
           <div class="section-heading">
             <div>
               <p class="eyebrow">MADE IN MY FREE TIME</p>
@@ -100,45 +89,14 @@ const projects = [
           <div class="project-grid">
             {projects.map((project) => (
               <article class="project-card">
-                <a class="project-art-link" href={project.href} aria-label={`View ${project.name} on GitHub`}>
-                  <div class:list={['project-art', project.artwork]} aria-hidden="true">
-                    {project.artwork === 'tuner' && (
-                      <div class="tuner-visual">
-                        <div class="tuner-label">TUNE IN <span>✳</span></div>
-                        <div class="tuner-face"><span>♩</span><strong>A</strong><small>440 Hz</small></div>
-                        <div class="tuner-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                      </div>
-                    )}
-                    {project.artwork === 'beat' && (
-                      <div class="beat-visual">
-                        <div class="beat-label">FIND YOUR RHYTHM <span>♪</span></div>
-                        <div class="beat-display"><strong>120</strong><span>BPM</span></div>
-                        <div class="beat-dots"><i></i><i></i><i></i><i></i></div>
-                      </div>
-                    )}
-                    {project.artwork === 'game' && (
-                      <div class="game-visual">
-                        <span class="game-star star-a">✦</span><span class="game-star star-b">✳</span>
-                        <div class="game-moon">♪</div><div class="game-platform platform-a"></div><div class="game-platform platform-b"></div>
-                        <span class="game-caption">A LITTLE MUSICAL ADVENTURE</span>
-                      </div>
-                    )}
-                    {project.artwork === 'ninja' && (
-                      <div class="ninja-visual">
-                        <span class="ninja-spark">✳</span>
-                        <div class="ninja-equation">6 <span>×</span> 7 <span>=</span> <strong>42</strong></div>
-                        <div class="ninja-caption">A LITTLE PRACTICE GOES A LONG WAY</div>
-                      </div>
-                    )}
-                    <span class="art-number">{project.number}</span>
-                  </div>
+                <a class="project-art-link" href={project.href} tabindex="-1" aria-hidden="true">
+                  <ProjectArt name={project.artwork} />
                 </a>
-                <div class="project-meta"><span>{project.category}</span><span>{project.number} / 04</span></div>
+                <p class="project-label">{project.label}</p>
                 <div class="project-title-line">
                   <h3><a href={project.href}>{project.name}</a></h3>
-                  <a class="project-arrow" href={project.href} aria-label={`View ${project.name} on GitHub`}>↗</a>
+                  <a class="project-arrow" href={project.href} aria-label={`View ${project.name} on GitHub`}><Icon name="external" /></a>
                 </div>
-                <p class="project-label">{project.label}</p>
                 <p class="project-description">{project.description}</p>
               </article>
             ))}
@@ -146,10 +104,11 @@ const projects = [
         </section>
 
         <section class="about-section" id="about" aria-labelledby="about-title">
-          <div class="about-mark" aria-hidden="true">✳</div>
-          <div class="about-copy">
+          <div>
             <p class="eyebrow">A LITTLE ABOUT ME</p>
             <h2 id="about-title">Hello again.<br /><em>I'm Mauro.</em></h2>
+          </div>
+          <div>
             <p class="about-description">I’m a London-based senior software engineer at Microsoft, with experience in distributed systems, C#, .NET, and Azure Cosmos DB. I enjoy working with teams to build scalable software.</p>
             <p class="about-description">Previously, I worked on data platforms at Expedia Group and on Firefox Telemetry pipelines and automation tools at Mozilla. Outside work, I like making things that bring together technology, music, and play.</p>
             <div class="experience" aria-label="Selected experience">
@@ -161,15 +120,15 @@ const projects = [
               </ul>
             </div>
             <div class="about-links">
-              <a href="https://github.com/maurodoglio">GitHub <span aria-hidden="true">↗</span></a>
-              <a href="https://www.linkedin.com/in/maurodoglio">LinkedIn <span aria-hidden="true">↗</span></a>
-              <a href="https://maurodoglio.com/">Read the blog <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/maurodoglio">GitHub <Icon name="external" /></a>
+              <a href="https://www.linkedin.com/in/maurodoglio">LinkedIn <Icon name="external" /></a>
+              <a href="https://maurodoglio.com/">Read the blog <Icon name="external" /></a>
             </div>
           </div>
         </section>
       </main>
 
-      <footer class="footer"><span>MAURO DOGLIO <span aria-hidden="true">✳</span></span><span>MADE WITH CURIOSITY.</span><a href="#top">BACK TO TOP ↑</a></footer>
+      <footer class="footer"><span>MAURO DOGLIO</span><span>MADE WITH CURIOSITY.</span><a href="#top">BACK TO TOP <Icon name="up" /></a></footer>
     </div>
   </body>
 </html>
