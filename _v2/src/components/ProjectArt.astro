@@ -1,0 +1,68 @@
+---
+interface Props {
+  name: 'tuner' | 'beat' | 'game' | 'ninja';
+}
+
+const { name } = Astro.props;
+const tones = { tuner: 'green', beat: 'peach', game: 'blue', ninja: 'lilac' };
+const tickAngles = Array.from({ length: 21 }, (_, index) => (index - 10) * 7);
+---
+
+<svg class:list={['project-art', `tone-${tones[name]}`]} viewBox="0 0 400 280" aria-hidden="true">
+  <rect class="fill-tone" width="400" height="280" />
+  {name === 'tuner' && (
+    <>
+      {tickAngles.map((angle) => (
+        <path
+          class="stroke-ink"
+          stroke-width={angle === 0 ? 6 : 3}
+          opacity={angle === 0 ? 1 : 0.45}
+          d={angle % 35 === 0 ? 'M200 50v24' : 'M200 50v13'}
+          transform={`rotate(${angle} 200 200)`}
+        />
+      ))}
+      <path class="fill-ink" d="m200 84 9 16h-18z" />
+      <text class="fill-ink art-letter" x="200" y="214" font-size="128">A</text>
+      <text class="fill-ink art-caption" x="200" y="246">440 Hz</text>
+    </>
+  )}
+  {name === 'beat' && (
+    <>
+      <path class="fill-ink" d="M168 44h64l38 160H130z" />
+      <path class="stroke-tone" stroke-width="3" opacity=".5" d="M200 68v84M190 84h20M190 104h20M190 124h20" />
+      <path class="stroke-tone" stroke-width="6" d="M200 176 250 40" />
+      <path class="stroke-ink" stroke-width="6" d="M239 70 250 40" />
+      <rect class="fill-tone" x="-15" y="-10" width="30" height="20" rx="3" transform="translate(222 116) rotate(20)" />
+      <circle class="fill-tone" cx="200" cy="176" r="8" />
+      <circle class="fill-ink" cx="146" cy="240" r="11" />
+      <g class="stroke-ink" stroke-width="3"><circle cx="182" cy="240" r="9.5" /><circle cx="218" cy="240" r="9.5" /><circle cx="254" cy="240" r="9.5" /></g>
+    </>
+  )}
+  {name === 'game' && (
+    <>
+      <circle class="fill-ink" cx="306" cy="78" r="38" opacity=".18" />
+      <path class="fill-ink" d="M0 236h150v44H0zM186 192h84v18h-84zM300 146h100v18H300z" />
+      <path class="stroke-ink" stroke-width="3" stroke-dasharray="2 10" d="M92 170q50-70 118-20" />
+      <g class="fill-ink">
+        <circle cx="70" cy="180" r="15" />
+        <path d="M54 236v-22a16 16 0 0 1 32 0v22z" />
+        <circle cx="53" cy="186" r="7" />
+        <circle cx="87" cy="186" r="7" />
+        <ellipse cx="222" cy="174" rx="10" ry="7.5" />
+        <ellipse cx="340" cy="128" rx="10" ry="7.5" />
+        <ellipse cx="368" cy="122" rx="10" ry="7.5" />
+      </g>
+      <path class="stroke-ink" stroke-width="4" d="M230 173v-38q4 12 14 15M348 127V92l28-6v35" />
+    </>
+  )}
+  {name === 'ninja' && (
+    <>
+      <path class="fill-ink" d="m140 118-54-24 14 30-26 22 66-8z" />
+      <circle class="fill-ink" cx="200" cy="126" r="72" />
+      <rect class="fill-tone" x="142" y="106" width="116" height="38" rx="19" />
+      <g class="fill-ink"><circle cx="178" cy="125" r="8" /><circle cx="222" cy="125" r="8" /></g>
+      <path class="stroke-ink" stroke-width="5" d="m164 108 22 8M236 108l-22 8" />
+      <text class="fill-ink art-letter" x="200" y="250" font-size="42">6 × 7 = 42</text>
+    </>
+  )}
+</svg>
