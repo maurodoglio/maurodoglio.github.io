@@ -1,10 +1,10 @@
 ---
 interface Props {
-  name: 'tuner' | 'beat' | 'game' | 'ninja';
+  name: 'tuner' | 'beat' | 'game' | 'ninja' | 'chess' | 'looper';
 }
 
 const { name } = Astro.props;
-const tones = { tuner: 'green', beat: 'peach', game: 'blue', ninja: 'lilac' };
+const tones = { tuner: 'green', beat: 'peach', game: 'blue', ninja: 'lilac', chess: 'green', looper: 'peach' };
 const tickAngles = Array.from({ length: 21 }, (_, index) => (index - 10) * 7);
 ---
 
@@ -63,6 +63,36 @@ const tickAngles = Array.from({ length: 21 }, (_, index) => (index - 10) * 7);
       <g class="fill-ink"><circle cx="178" cy="125" r="8" /><circle cx="222" cy="125" r="8" /></g>
       <path class="stroke-ink" stroke-width="5" d="m164 108 22 8M236 108l-22 8" />
       <text class="fill-ink art-letter" x="200" y="250" font-size="42">6 × 7 = 42</text>
+    </>
+  )}
+  {name === 'chess' && (
+    <>
+      {Array.from({ length: 8 }, (_, row) => (
+        Array.from({ length: 8 }, (_, column) => (
+          (row + column) % 2 === 0
+            ? <rect class="fill-ink" x={116 + column * 21} y={56 + row * 21} width="21" height="21" />
+            : <rect class="fill-tone" x={116 + column * 21} y={56 + row * 21} width="21" height="21" />
+        ))
+      ))}
+      <path class="stroke-ink" stroke-width="4" d="M116 56h168v168H116z" />
+      <path class="fill-tone" d="m200 92 14 28h28l-22 18 8 28-28-16-28 16 8-28-22-18h28z" />
+      <circle class="fill-ink" cx="200" cy="136" r="8" />
+    </>
+  )}
+  {name === 'looper' && (
+    <>
+      <g class="fill-ink" opacity=".18">
+        <circle cx="200" cy="140" r="96" />
+        <circle cx="200" cy="140" r="72" />
+      </g>
+      <g class="stroke-ink" stroke-width="5" fill="none">
+        <circle cx="200" cy="140" r="96" />
+        <circle cx="200" cy="140" r="72" />
+        <circle cx="200" cy="140" r="48" />
+      </g>
+      <circle class="fill-ink" cx="200" cy="140" r="24" />
+      <circle class="fill-tone" cx="200" cy="140" r="8" />
+      <path class="stroke-ink" stroke-width="6" d="M200 44v24M200 212v24M104 140H80M320 140h-24" />
     </>
   )}
 </svg>
